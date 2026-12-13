@@ -288,6 +288,16 @@ xcodebuild -project PiMonitorMac.xcodeproj \
 
 Якщо редагуєте `project.yml`, згенеруйте Xcode-проєкт знову командою `xcodegen generate` (встановити XcodeGen можна через `brew install xcodegen`). Не редагуйте вручну згенерований `PiMonitorMac.xcodeproj`, якщо плануєте потім повторно генерувати його.
 
+#### Якщо Gatekeeper блокує застосунок
+
+Ці кроки використовуйте лише для збірки, джерело якої ви перевірили й якому довіряєте. Для запуску з Xcode зазвичай достатньо відкрити проєкт і натиснути **Run**. Якщо Gatekeeper блокує зібраний або отриманий окремо `.app` повідомленням про невідомого розробника чи неможливість перевірити застосунок:
+
+1. У Finder знайдіть **Pi Monitor.app**. Натисніть на ньому правою кнопкою миші або Control-клік і виберіть **Відкрити**.
+2. У попередженні ще раз виберіть **Відкрити**. Такий виняток застосовується лише до цього застосунку.
+3. Якщо кнопки немає, спробуйте відкрити застосунок один раз, потім перейдіть у **Системні параметри → Конфіденційність і безпека**, прокрутіть до розділу **Безпека** та натисніть **Усе одно відкрити** біля повідомлення про Pi Monitor. Підтвердьте дію ще раз. Ця кнопка доступна обмежений час після спроби запуску.
+
+Якщо macOS повідомляє, що застосунок **пошкоджений**, **містить шкідливе ПЗ** або **завдасть шкоди комп’ютеру**, не обходьте блокування. Видаліть цю копію й отримайте перевірену збірку або зберіть застосунок із довіреного вихідного коду. Не вимикайте Gatekeeper глобально та не виконуйте команди, які масово знімають атрибут карантину. Докладніше — в [інструкції Apple](https://support.apple.com/en-us/102445).
+
 ### 13. Підключіть застосунок до API
 
 1. У Pi Monitor відкрийте **Налаштування**.
@@ -612,6 +622,16 @@ xcodebuild -project PiMonitorMac.xcodeproj \
 ```
 
 If you edit `project.yml`, regenerate the Xcode project with `xcodegen generate` (install XcodeGen with `brew install xcodegen`). Do not manually edit the generated `PiMonitorMac.xcodeproj` if you plan to regenerate it later.
+
+#### If Gatekeeper blocks the app
+
+Use these steps only for a build whose source you have checked and trust. To run from Xcode, it is usually enough to open the project and click **Run**. If Gatekeeper blocks a built or separately obtained `.app` with an unidentified developer or malware-verification warning:
+
+1. Find **Pi Monitor.app** in Finder. Control-click or right-click it and choose **Open**.
+2. Select **Open** again in the warning dialog. This creates an exception for this app only.
+3. If that option is unavailable, try opening the app once, then go to **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the Pi Monitor notice. Confirm the action in the follow-up dialog. This button is available for a limited time after the launch attempt.
+
+If macOS says the app **is damaged**, **contains malware**, or **will damage your computer**, do not bypass the block. Delete that copy and obtain a verified build or build the app from source you trust. Do not disable Gatekeeper globally or run commands that remove quarantine attributes broadly. See [Apple's instructions](https://support.apple.com/en-us/102445).
 
 ### 13. Connect the app to the API
 
