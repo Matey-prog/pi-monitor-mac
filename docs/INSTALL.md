@@ -80,11 +80,11 @@ tailscale ip -4
 
 ### 4. Скопіюйте сервер на Pi
 
-На Mac відкрийте Terminal у корені `PiMonitorMac-GitHub`. Вкажіть SSH-ім’я користувача та hostname свого Pi:
+На Mac відкрийте Terminal у корені `PiMonitorMac-GitHub`. У перших двох рядках замініть заповнювачі: `PI_USER` — це ім’я облікового запису для SSH на Raspberry Pi, а `PI_HOST` — hostname Pi або його IP-адреса (наприклад, результат `tailscale ip -4`).
 
 ```bash
-PI_USER="matvii"
-PI_HOST="raspberrypi"
+PI_USER="ІМЯ_КОРИСТУВАЧА_НА_PI"
+PI_HOST="ІМЯ_ХОСТА_АБО_IP_PI"
 ssh "$PI_USER@$PI_HOST" 'mkdir -p "$HOME/PiMonitor/server"'
 rsync -av --exclude='.env' server/ "$PI_USER@$PI_HOST:PiMonitor/server/"
 ```
@@ -415,11 +415,11 @@ If the Pi runs a different Debian release, replace `trixie` in both URLs with it
 
 ### 4. Copy the server to the Pi
 
-On the Mac, open Terminal in the `PiMonitorMac-GitHub` directory. Set the SSH username and Pi hostname:
+On the Mac, open Terminal in the `PiMonitorMac-GitHub` directory. Replace the first two placeholders: `PI_USER` is the SSH account name on the Raspberry Pi, and `PI_HOST` is the Pi's hostname or IP address (for example, the result of `tailscale ip -4`).
 
 ```bash
-PI_USER="matvii"
-PI_HOST="raspberrypi"
+PI_USER="PI_SSH_USERNAME"
+PI_HOST="PI_HOSTNAME_OR_IP"
 ssh "$PI_USER@$PI_HOST" 'mkdir -p "$HOME/PiMonitor/server"'
 rsync -av --exclude='.env' server/ "$PI_USER@$PI_HOST:PiMonitor/server/"
 ```
