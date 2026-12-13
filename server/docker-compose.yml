@@ -1,0 +1,36 @@
+services:
+  pi-monitor-api:
+    build: .
+    container_name: pi-monitor-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Europe/Kyiv
+      HISTORY_DB: /data/history.sqlite3
+      HOST_PROC: /host/proc
+      CONTAINER_SNAPSHOT: /run/pi-monitor/containers.json
+      SSH_CHECK_HOST: host.docker.internal
+      COLLECT_INTERVAL_SECONDS: ${COLLECT_INTERVAL_SECONDS:-15}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - history:/data
+      - ./runtime:/run/pi-monitor:ro
+      - /proc:/host/proc:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: [monitor]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    pids_limit: 100
+    mem_limit: 128m
+    cpus: 0.50
+
+networks:
+  monitor:
+    driver: bridge
+
+volumes:
+  history:

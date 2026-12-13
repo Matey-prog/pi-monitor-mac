@@ -1,0 +1,14 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Локальні секрети та змінні даних сервера
+server/.env
+server/runtime/*.json
+server/runtime/*.sqlite3*
+server/__pycache__/
+server/app/__pycache__/
+*.py[cod]

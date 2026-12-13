@@ -1,0 +1,448 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		094368A929D167BF43485C55 /* MonitorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE4B4FD3AA2F974C62EFDEAC /* MonitorViewModel.swift */; };
+		209866D8B918B91F63848644 /* PiMonitorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66B91802BC247D8D6943577 /* PiMonitorApp.swift */; };
+		25E03AF3AD68B8C3571635D8 /* MetricCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F2F46927B6C661AE02B657D /* MetricCard.swift */; };
+		4C013E786475029082BBC9A3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5749B228A5A21AB5652F4EA4 /* SettingsView.swift */; };
+		77352685476D7F886EB6F232 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C0BE708DD7A9373CC70231 /* OverviewView.swift */; };
+		83A649EC848BDF0A32CADBAA /* StatusPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5695F1D9E4A7B0EE6E7472DC /* StatusPill.swift */; };
+		8639DFED214F891C01E92C71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 056A2D5465D43E59DFD8A03B /* Assets.xcassets */; };
+		974F2D418169F83FEA547AEA /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBE43E48A4CDD4E886D1EB6 /* KeychainStore.swift */; };
+		A6E2661028F37D832AAFC9EC /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C52E9718AA1336B2216D339 /* APIClient.swift */; };
+		B0EA64D6629BE8282D12E45B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C46B9A65F927ACC330CA2B9F /* Localizable.strings */; };
+		C3F2320CE4E01BD07781432F /* CockpitConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2F0E4E202964201E59D32E7 /* CockpitConsoleView.swift */; };
+		CA2B881FD4FAB84A1CCD80B1 /* MetricModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EFC6595B402FC1FDCE81AAA /* MetricModels.swift */; };
+		D163A96463CFDDF4841858EC /* PlatformColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBDEA2644FE13E8FB5567F0C /* PlatformColors.swift */; };
+		D21D1ED039DEC3B6C820B86A /* PerformanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EDF043BDD6A5CF97EB2989 /* PerformanceView.swift */; };
+		DD48F22401067303877E7C06 /* PlatformInputStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 258E1111C2E580A00A8A9FCC /* PlatformInputStyle.swift */; };
+		E01BF9215EA28C90EE243F28 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CCB2F3F31CF4957D8A89CD /* SettingsStore.swift */; };
+		EB709290B823BAA866114CB1 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7075CD79AB1112B1BB4F11 /* ServicesView.swift */; };
+		F07BB98FE3F8C945CAE237BD /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F90ADBE2073D275CE5FC74 /* AppLanguage.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02C0BE708DD7A9373CC70231 /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
+		056A2D5465D43E59DFD8A03B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0EBE43E48A4CDD4E886D1EB6 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		0EFC6595B402FC1FDCE81AAA /* MetricModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricModels.swift; sourceTree = "<group>"; };
+		15EDF043BDD6A5CF97EB2989 /* PerformanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceView.swift; sourceTree = "<group>"; };
+		17F90ADBE2073D275CE5FC74 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		1C52E9718AA1336B2216D339 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		258E1111C2E580A00A8A9FCC /* PlatformInputStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformInputStyle.swift; sourceTree = "<group>"; };
+		3F2F46927B6C661AE02B657D /* MetricCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCard.swift; sourceTree = "<group>"; };
+		461ED2C629E6BB0F5B89E9F6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		5695F1D9E4A7B0EE6E7472DC /* StatusPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPill.swift; sourceTree = "<group>"; };
+		5749B228A5A21AB5652F4EA4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		63A22FA823DBC65D42BDB886 /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		7D7075CD79AB1112B1BB4F11 /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
+		97CCB2F3F31CF4957D8A89CD /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		A4C1AC4108A26F9281585A0A /* PiMonitorMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PiMonitorMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBDEA2644FE13E8FB5567F0C /* PlatformColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformColors.swift; sourceTree = "<group>"; };
+		D66B91802BC247D8D6943577 /* PiMonitorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiMonitorApp.swift; sourceTree = "<group>"; };
+		E2F0E4E202964201E59D32E7 /* CockpitConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CockpitConsoleView.swift; sourceTree = "<group>"; };
+		FE4B4FD3AA2F974C62EFDEAC /* MonitorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorViewModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		004DE0CB1DDDB2232E2DF3B6 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				3F2F46927B6C661AE02B657D /* MetricCard.swift */,
+				BBDEA2644FE13E8FB5567F0C /* PlatformColors.swift */,
+				258E1111C2E580A00A8A9FCC /* PlatformInputStyle.swift */,
+				5695F1D9E4A7B0EE6E7472DC /* StatusPill.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		042F5CC2C757060069EEF751 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A4C1AC4108A26F9281585A0A /* PiMonitorMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1838A974E9329F6CC5B4A904 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				056A2D5465D43E59DFD8A03B /* Assets.xcassets */,
+				C46B9A65F927ACC330CA2B9F /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4935693CBE96AF4BD646D47B /* PiMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				98E5D750DFFB998C398FE816 /* App */,
+				004DE0CB1DDDB2232E2DF3B6 /* Components */,
+				DF228DBAD5C479AD8A1D2A18 /* Models */,
+				1838A974E9329F6CC5B4A904 /* Resources */,
+				D018477FFED0A80FD68DE037 /* Services */,
+				FDFA91EDE75312C80C0E279E /* ViewModels */,
+				DAF1707137C0867C5AE4568D /* Views */,
+			);
+			path = PiMonitor;
+			sourceTree = "<group>";
+		};
+		6A41E69FA3245AE0135A286A = {
+			isa = PBXGroup;
+			children = (
+				4935693CBE96AF4BD646D47B /* PiMonitor */,
+				042F5CC2C757060069EEF751 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		98E5D750DFFB998C398FE816 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D66B91802BC247D8D6943577 /* PiMonitorApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D018477FFED0A80FD68DE037 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1C52E9718AA1336B2216D339 /* APIClient.swift */,
+				17F90ADBE2073D275CE5FC74 /* AppLanguage.swift */,
+				0EBE43E48A4CDD4E886D1EB6 /* KeychainStore.swift */,
+				97CCB2F3F31CF4957D8A89CD /* SettingsStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DAF1707137C0867C5AE4568D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E2F0E4E202964201E59D32E7 /* CockpitConsoleView.swift */,
+				02C0BE708DD7A9373CC70231 /* OverviewView.swift */,
+				15EDF043BDD6A5CF97EB2989 /* PerformanceView.swift */,
+				7D7075CD79AB1112B1BB4F11 /* ServicesView.swift */,
+				5749B228A5A21AB5652F4EA4 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DF228DBAD5C479AD8A1D2A18 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0EFC6595B402FC1FDCE81AAA /* MetricModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FDFA91EDE75312C80C0E279E /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				FE4B4FD3AA2F974C62EFDEAC /* MonitorViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B117FD9A724D249E73C579C3 /* PiMonitorMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0D058CEF8CB48E62D8E28C3 /* Build configuration list for PBXNativeTarget "PiMonitorMac" */;
+			buildPhases = (
+				A525E50FFC667007D46D2C1E /* Sources */,
+				C21BB07259DA926B893ADAD7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PiMonitorMac;
+			packageProductDependencies = (
+			);
+			productName = PiMonitorMac;
+			productReference = A4C1AC4108A26F9281585A0A /* PiMonitorMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2424026933DB9D01FD07B66 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					B117FD9A724D249E73C579C3 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C7B1D09E6414886D712294D4 /* Build configuration list for PBXProject "PiMonitorMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				uk,
+			);
+			mainGroup = 6A41E69FA3245AE0135A286A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 042F5CC2C757060069EEF751 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B117FD9A724D249E73C579C3 /* PiMonitorMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C21BB07259DA926B893ADAD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8639DFED214F891C01E92C71 /* Assets.xcassets in Resources */,
+				B0EA64D6629BE8282D12E45B /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A525E50FFC667007D46D2C1E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A6E2661028F37D832AAFC9EC /* APIClient.swift in Sources */,
+				F07BB98FE3F8C945CAE237BD /* AppLanguage.swift in Sources */,
+				C3F2320CE4E01BD07781432F /* CockpitConsoleView.swift in Sources */,
+				974F2D418169F83FEA547AEA /* KeychainStore.swift in Sources */,
+				25E03AF3AD68B8C3571635D8 /* MetricCard.swift in Sources */,
+				CA2B881FD4FAB84A1CCD80B1 /* MetricModels.swift in Sources */,
+				094368A929D167BF43485C55 /* MonitorViewModel.swift in Sources */,
+				77352685476D7F886EB6F232 /* OverviewView.swift in Sources */,
+				D21D1ED039DEC3B6C820B86A /* PerformanceView.swift in Sources */,
+				209866D8B918B91F63848644 /* PiMonitorApp.swift in Sources */,
+				D163A96463CFDDF4841858EC /* PlatformColors.swift in Sources */,
+				DD48F22401067303877E7C06 /* PlatformInputStyle.swift in Sources */,
+				EB709290B823BAA866114CB1 /* ServicesView.swift in Sources */,
+				E01BF9215EA28C90EE243F28 /* SettingsStore.swift in Sources */,
+				4C013E786475029082BBC9A3 /* SettingsView.swift in Sources */,
+				83A649EC848BDF0A32CADBAA /* StatusPill.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		C46B9A65F927ACC330CA2B9F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				461ED2C629E6BB0F5B89E9F6 /* en */,
+				63A22FA823DBC65D42BDB886 /* uk */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		40D6F981CD38CE35443E2B0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = uk;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pi Monitor";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ua.pimonitor.mac;
+				PRODUCT_NAME = "Pi Monitor";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		A16BB5D26066109D823A5165 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A54B9FB84BF302EFAA17C476 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E7B168AC3246CD25A7211EEF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = uk;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pi Monitor";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ua.pimonitor.mac;
+				PRODUCT_NAME = "Pi Monitor";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C7B1D09E6414886D712294D4 /* Build configuration list for PBXProject "PiMonitorMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A54B9FB84BF302EFAA17C476 /* Debug */,
+				A16BB5D26066109D823A5165 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F0D058CEF8CB48E62D8E28C3 /* Build configuration list for PBXNativeTarget "PiMonitorMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7B168AC3246CD25A7211EEF /* Debug */,
+				40D6F981CD38CE35443E2B0E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F2424026933DB9D01FD07B66 /* Project object */;
+}
