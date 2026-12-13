@@ -33,6 +33,13 @@ struct PiMonitorApp: App {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
+            .background {
+                WindowTitleUpdater(title: model.deviceTitle)
+                    .frame(width: 1, height: 1)
+                    .opacity(0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
 #endif
             .tint(.blue)
             .task(id: "\(scenePhase)-\(selectedTab)-\(settings.refreshSeconds)") {
@@ -88,6 +95,37 @@ private struct WindowMinimumSizeEnforcer: NSViewRepresentable {
             frame.origin.y -= height - frame.height
             frame.size = NSSize(width: width, height: height)
             window.setFrame(frame, display: true, animate: false)
+        }
+    }
+}
+
+private struct WindowTitleUpdater: NSViewRepresentable {
+    let title: String
+
+    func makeNSView(context: Context) -> TitleView {
+        let view = TitleView()
+        view.title = title
+        return view
+    }
+
+    func updateNSView(_ view: TitleView, context: Context) {
+        view.title = title
+        view.updateWindowTitle()
+    }
+
+    final class TitleView: NSView {
+        var title = "Raspberry Pi" {
+            didSet { updateWindowTitle() }
+        }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            updateWindowTitle()
+        }
+
+        func updateWindowTitle() {
+            guard let window, window.title != title else { return }
+            window.title = title
         }
     }
 }

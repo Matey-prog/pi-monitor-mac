@@ -348,7 +348,9 @@ def host_name() -> str:
 
 @app.get("/api/v1/info")
 def info(_: None = Depends(require_token)) -> dict[str, Any]:
-    return {"hostname": host_name(), "operating_system": host_release_name(),
+    snapshot_host = read_container_snapshot().get("host", {})
+    return {"hostname": host_name(), "model": snapshot_host.get("model"),
+            "operating_system": host_release_name(),
             "architecture": platform.machine(), "python_version": platform.python_version(),
             "timezone": os.getenv("TZ", "Europe/Kyiv"), "api_version": APP_VERSION}
 

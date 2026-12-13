@@ -6,7 +6,7 @@
 Authorization: Bearer <API_TOKEN>
 ```
 
-Без токена повертається HTTP `401` з `{"detail":"Невірний або відсутній токен API"}`. Токен порівнюється без витоку в журнал. API слід відкривати iPhone через HTTPS Tailscale Serve.
+Без токена повертається HTTP `401` з `{"detail":"Невірний або відсутній токен API"}`. Токен порівнюється без витоку в журнал. Mac-застосунок підключається до API через HTTPS Tailscale Serve.
 
 ## `GET /api/v1/health`
 
@@ -107,6 +107,7 @@ Docker вважається доступним, якщо останній зні
 ```json
 {
   "hostname":"raspberrypi",
+  "model":"Raspberry Pi 5 Model B Rev 1.0",
   "operating_system":"Raspberry Pi OS ...",
   "architecture":"aarch64",
   "python_version":"3.12.8",
@@ -114,6 +115,8 @@ Docker вважається доступним, якщо останній зні
   "api_version":"1.0.0"
 }
 ```
+
+Поле `model` містить назву з Device Tree. Якщо ядро або плата не надає її, значення буде `null`; клієнт у такому разі покаже загальну назву `Raspberry Pi`.
 
 ## Помилки
 

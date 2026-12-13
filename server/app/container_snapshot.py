@@ -61,7 +61,16 @@ def host_details() -> dict:
         hostname = Path("/etc/hostname").read_text(encoding="utf-8").strip() or os.uname().nodename
     except OSError:
         hostname = os.uname().nodename
-    return {"hostname": hostname, "operating_system": operating_system, "disk": disk,
+    model = None
+    for model_path in (Path("/proc/device-tree/model"), Path("/sys/firmware/devicetree/base/model")):
+        try:
+            candidate = model_path.read_bytes().decode("utf-8", errors="replace").replace("\x00", " ").strip()
+            if candidate:
+                model = candidate
+                break
+        except OSError:
+            continue
+    return {"hostname": hostname, "model": model, "operating_system": operating_system, "disk": disk,
             "cpu_temperature_celsius": temperature}
 
 

@@ -85,4 +85,5 @@ struct APIClient {
     }
     func containers() async throws -> ContainersResponse { try await get("api/v1/containers") }
     func services() async throws -> ServiceAvailability { try await get("api/v1/services") }
+    func info() async throws -> ServerInfo { try await get("api/v1/info") }
 }

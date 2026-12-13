@@ -112,3 +112,18 @@ struct ServiceAvailability: Codable {
     let checkedAt: String
     enum CodingKeys: String, CodingKey { case ssh, docker, cockpit, checkedAt = "checked_at" }
 }
+
+struct ServerInfo: Codable {
+    let hostname: String
+    let model: String?
+    let operatingSystem: String
+    let architecture: String
+    let pythonVersion: String
+    let timezone: String
+    let apiVersion: String
+
+    enum CodingKeys: String, CodingKey {
+        case hostname, model, architecture, timezone
+        case operatingSystem = "operating_system", pythonVersion = "python_version", apiVersion = "api_version"
+    }
+}

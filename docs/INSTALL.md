@@ -4,7 +4,7 @@
 
 ## Українська
 
-Ця інструкція налаштовує API на Raspberry Pi 5, приватне з’єднання Tailscale та Mac-застосунок. Команди для Pi виконуються у його SSH-терміналі, команди Xcode — на Mac. Репозиторій містить лише macOS-клієнт; iOS-застосунку в ньому немає.
+Ця інструкція налаштовує API на Raspberry Pi, приватне з’єднання Tailscale та Mac-застосунок. Підходять моделі, для яких доступні сумісна 64-бітна Linux ОС і Docker. Команди для Pi виконуються у його SSH-терміналі, команди Xcode — на Mac.
 
 ### 1. Перевірте Raspberry Pi
 
@@ -290,7 +290,7 @@ xcodebuild -project PiMonitorMac.xcodeproj \
 
 #### Якщо Gatekeeper блокує застосунок
 
-Ці кроки використовуйте лише для збірки, джерело якої ви перевірили й якому довіряєте. Для запуску з Xcode зазвичай достатньо відкрити проєкт і натиснути **Run**. Якщо Gatekeeper блокує зібраний або отриманий окремо `.app` повідомленням про невідомого розробника чи неможливість перевірити застосунок:
+Ці кроки використовуйте лише для збірки, джерело якої ви перевірили й якому довіряєте. DMG, створений зі збірки цього проєкту, наразі не підписаний Developer ID і не нотаризований Apple. Для запуску з Xcode зазвичай достатньо відкрити проєкт і натиснути **Run**. Якщо Gatekeeper блокує зібраний або отриманий окремо `.app` повідомленням про невідомого розробника чи неможливість перевірити застосунок:
 
 1. У Finder знайдіть **Pi Monitor.app**. Натисніть на ньому правою кнопкою миші або Control-клік і виберіть **Відкрити**.
 2. У попередженні ще раз виберіть **Відкрити**. Такий виняток застосовується лише до цього застосунку.
@@ -339,7 +339,7 @@ sudo docker compose down
 
 ## English
 
-This guide configures the API on a Raspberry Pi 5, a private Tailscale connection, and the Mac app. Run Pi commands in an SSH terminal on the Pi and Xcode commands on the Mac. This repository contains the macOS client only; it does not contain the iOS app.
+This guide configures the API on a Raspberry Pi, a private Tailscale connection, and the Mac app. Raspberry Pi models are supported when a compatible 64-bit Linux OS and Docker are available. Run Pi commands in an SSH terminal on the Pi and Xcode commands on the Mac.
 
 ### 1. Check the Raspberry Pi
 
@@ -625,7 +625,7 @@ If you edit `project.yml`, regenerate the Xcode project with `xcodegen generate`
 
 #### If Gatekeeper blocks the app
 
-Use these steps only for a build whose source you have checked and trust. To run from Xcode, it is usually enough to open the project and click **Run**. If Gatekeeper blocks a built or separately obtained `.app` with an unidentified developer or malware-verification warning:
+Use these steps only for a build whose source you have checked and trust. The DMG built from this project is currently not signed with Developer ID or notarized by Apple. To run from Xcode, it is usually enough to open the project and click **Run**. If Gatekeeper blocks a built or separately obtained `.app` with an unidentified developer or malware-verification warning:
 
 1. Find **Pi Monitor.app** in Finder. Control-click or right-click it and choose **Open**.
 2. Select **Open** again in the warning dialog. This creates an exception for this app only.

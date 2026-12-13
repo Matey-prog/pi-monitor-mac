@@ -4,7 +4,7 @@
 
 ## Українська
 
-**Мінімонітор Raspberry Pi 5 для macOS.** Pi Monitor показує системні показники та стани вибраних Docker-контейнерів, будує графіки з історії на Raspberry Pi й відкриває Cockpit у вбудованому вікні. Застосунок підключається до приватного API через Tailscale та зберігає API-токен у Keychain.
+**Монітор Raspberry Pi для macOS.** Pi Monitor показує системні показники та стани вибраних Docker-контейнерів, будує графіки з історії на Raspberry Pi й відкриває Cockpit у вбудованому вікні. Модель Pi визначається автоматично, а назва пристрою з’являється в заголовку вікна. Серверна частина підходить для моделей Raspberry Pi, на яких працюють сумісна 64-бітна Linux ОС і Docker.
 
 [English](#english) · [Встановлення](docs/INSTALL.md) · [GitHub: створення репозиторію](docs/GITHUB.md) · [API](docs/API.md) · [Безпека](docs/SECURITY.md) · [Усунення проблем](docs/TROUBLESHOOTING.md)
 
@@ -17,7 +17,7 @@
 - Показує стани AdGuard Home і Home Assistant у Docker. Cockpit визначається як системна служба й відкривається окремою вебконсоллю.
 - Перевіряє доступність SSH і Docker.
 - Має український та англійський інтерфейси, автоматичний вибір мови, темну й світлу тему.
-- Працює на macOS 14 або новішій. Це репозиторій лише macOS-клієнта; коду й Xcode target для iPhone тут немає.
+- Працює на macOS 14 або новішій.
 
 ### Як влаштовано
 
@@ -46,7 +46,7 @@ API-контейнер не має доступу до Docker socket і не з�
 
 - Mac із macOS 14 або новішою.
 - Xcode з macOS SDK.
-- Raspberry Pi OS 64-bit на Raspberry Pi 5 для серверної частини.
+- Raspberry Pi або сумісна плата з 64-бітною Linux ОС, Docker Engine і Docker Compose plugin. Модель визначається з Device Tree; якщо система не надає цієї інформації, застосунок показує загальну назву.
 - Docker Engine і Docker Compose plugin на Pi.
 - Tailscale на Raspberry Pi та Mac. HTTPS для Tailscale Serve вмикається в налаштуваннях DNS вашого tailnet.
 
@@ -55,7 +55,6 @@ API-контейнер не має доступу до Docker socket і не з�
 Стан перевірки коду: **13 грудня 2026 року**.
 
 - macOS Release target зібраний для Apple Silicon через `xcodebuild`.
-- iOS target у цьому експорті відсутній; цей репозиторій його не збирає.
 - FastAPI API перевірено локально на ізольованих тестових даних: успішна та відхилена авторизація, JSON системних показників, межі параметра історії, контейнери, служби й інформація про сервер.
 - Реальний Raspberry Pi, його tailnet і фізичний Mac іншого користувача тут не перевірялися. Перед використанням перевірте з’єднання у своєму tailnet.
 
@@ -69,6 +68,12 @@ API-контейнер не має доступу до Docker socket і не з�
 
 Не відкривайте API-порт на WAN і не використовуйте Tailscale Funnel для цього сервера. Зовнішній доступ має залишатися всередині tailnet.
 
+### Якщо Gatekeeper блокує запуск
+
+DMG, створений зі збірки цього проєкту, наразі не підписаний Developer ID і не нотаризований Apple. Спершу перевірте, що завантажили його з довіреного репозиторію. Якщо macOS повідомляє про невідомого розробника або не може перевірити застосунок, у Finder натисніть на `Pi Monitor.app` правою кнопкою миші, виберіть **Відкрити**, а в наступному попередженні ще раз натисніть **Відкрити**. Або спробуйте запустити програму один раз, після чого відкрийте **Системні параметри → Конфіденційність і безпека → Безпека → Усе одно відкрити** та підтвердьте запуск.
+
+Якщо macOS повідомляє, що застосунок пошкоджений, містить шкідливе ПЗ або завдасть шкоди комп’ютеру, не обходьте блокування: видаліть копію та отримайте чисту збірку з довіреного джерела. Не вимикайте Gatekeeper глобально. Повні кроки — в [інструкції встановлення](docs/INSTALL.md#якщо-gatekeeper-блокує-застосунок); також дивіться [довідку Apple](https://support.apple.com/en-us/102445).
+
 ### Ліцензія
 
 Ліцензію не додано. До її вибору всі права на код залишаються за автором; не вважайте репозиторій відкритим для повторного використання без дозволу.
@@ -77,7 +82,7 @@ API-контейнер не має доступу до Docker socket і не з�
 
 ## English
 
-**A Raspberry Pi 5 monitor for macOS.** Pi Monitor displays system metrics and selected Docker container states, charts history stored on the Raspberry Pi, and opens Cockpit in an embedded window. The app connects to a private API over Tailscale and stores the API token in Keychain.
+**A Raspberry Pi monitor for macOS.** Pi Monitor displays system metrics and selected Docker container states, charts history stored on the Raspberry Pi, and opens Cockpit in an embedded window. It detects the Pi model automatically and shows it in the window title. The backend supports Raspberry Pi models that can run a compatible 64-bit Linux OS and Docker.
 
 [Українська](#українська) · [Installation](docs/INSTALL.md) · [GitHub setup](docs/GITHUB.md) · [API documentation](docs/API.md) · [Security](docs/SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
@@ -90,7 +95,7 @@ API-контейнер не має доступу до Docker socket і не з�
 - Shows AdGuard Home and Home Assistant Docker states. Cockpit is detected as a system service and opens in an embedded web console.
 - Checks SSH and Docker availability.
 - Includes Ukrainian and English interfaces, automatic language selection, and light/dark appearance support.
-- Requires macOS 14 or later. This repository contains the macOS client only; it does not include an iPhone app or iOS Xcode target.
+- Requires macOS 14 or later.
 
 ### Project layout
 
@@ -119,7 +124,7 @@ Exact steps for publishing this directory as a separate GitHub repository are in
 
 - A Mac running macOS 14 or later.
 - Xcode with the macOS SDK.
-- Raspberry Pi OS 64-bit on a Raspberry Pi 5 for the server.
+- A Raspberry Pi or compatible board running a 64-bit Linux OS, Docker Engine, and the Docker Compose plugin. The model is read from Device Tree; if the OS does not expose it, the app displays a generic name.
 - Docker Engine and the Docker Compose plugin on the Pi.
 - Tailscale on the Raspberry Pi and Mac. Enable HTTPS for Tailscale Serve in your tailnet DNS settings.
 
@@ -128,7 +133,6 @@ Exact steps for publishing this directory as a separate GitHub repository are in
 Code verification status: **December 13, 2026**.
 
 - The macOS Release target was built for Apple Silicon with `xcodebuild`.
-- There is no iOS target in this export; this repository does not build an iPhone app.
 - The FastAPI endpoints were exercised locally with isolated test data: accepted and rejected authentication, system metrics JSON, history parameter bounds, containers, services, and server info.
 - The physical Raspberry Pi, its tailnet, and another user's Mac were not available for live verification. Test connectivity in your own tailnet before relying on the monitor.
 
@@ -141,6 +145,12 @@ Code verification status: **December 13, 2026**.
 - In Xcode: select your development Team and change the Bundle Identifier if needed.
 
 Do not expose the API port on your WAN interface or use Tailscale Funnel for this server. Remote access should remain inside your tailnet.
+
+### If Gatekeeper blocks the app
+
+The DMG built from this project is currently not signed with Developer ID or notarized by Apple. First verify that it came from a repository you trust. If macOS reports an unidentified developer or says it cannot verify the app, in Finder right-click `Pi Monitor.app`, choose **Open**, then choose **Open** again in the warning. Alternatively, try launching it once, then open **System Settings → Privacy & Security → Security → Open Anyway** and confirm.
+
+If macOS says the app is damaged, contains malware, or will damage your computer, do not bypass the block. Delete that copy and obtain a clean build from a trusted source. Do not disable Gatekeeper globally. See the [full installation guide](docs/INSTALL.md#if-gatekeeper-blocks-the-app) and [Apple's instructions](https://support.apple.com/en-us/102445).
 
 ### License
 

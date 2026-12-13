@@ -26,7 +26,7 @@ struct OverviewView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Raspberry Pi 5").font(.title2.bold())
+                            Text(model.deviceTitle).font(.title2.bold()).lineLimit(2).minimumScaleFactor(0.8)
                             Text("Огляд системи").foregroundStyle(.secondary)
                         }
                         Spacer()

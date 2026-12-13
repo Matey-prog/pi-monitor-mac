@@ -1,6 +1,6 @@
 # Створення GitHub-репозиторію Pi Monitor for macOS
 
-Каталог `PiMonitorMac-GitHub` уже є окремим експортом для GitHub: у ньому один Xcode target `PiMonitorMac`, код macOS-застосунку, потрібний API-сервер і документація. iOS target та iOS-застосунку тут немає.
+Каталог `PiMonitorMac-GitHub` уже є окремим експортом для GitHub: у ньому один Xcode target `PiMonitorMac`, код macOS-застосунку, потрібний API-сервер і документація.
 
 ## Варіант 1 — через GitHub у браузері та Terminal
 
@@ -20,7 +20,7 @@ git diff --cached --check
 git status --short
 ```
 
-Перед commit перевірте список: мають бути `PiMonitorMac.xcodeproj`, `PiMonitor/`, `server/`, `docs/` і `README.md` з обома мовними версіями. Не повинно бути `.env`, токенів, `runtime/containers.json`, `DerivedData`, iPhone-проєкту або файлів користувацького Xcode стану.
+Перед commit перевірте список: мають бути `PiMonitorMac.xcodeproj`, `PiMonitor/`, `server/`, `docs/` і `README.md` з обома мовними версіями. Не повинно бути `.env`, токенів, `runtime/containers.json`, `DerivedData`, сторонніх Xcode-проєктів або файлів користувацького Xcode стану.
 
 Потім створіть перший commit і надішліть його:
 
@@ -75,7 +75,7 @@ git push
 
 # Create the Pi Monitor for macOS GitHub repository
 
-`PiMonitorMac-GitHub` is a curated GitHub export: it contains one Xcode target, `PiMonitorMac`, the macOS app, its required API server, and documentation. It contains no iOS target or iPhone app.
+`PiMonitorMac-GitHub` is a curated GitHub export: it contains one Xcode target, `PiMonitorMac`, the macOS app, its required API server, and documentation.
 
 ## Option 1 — GitHub website and Terminal
 
@@ -95,7 +95,7 @@ git diff --cached --check
 git status --short
 ```
 
-Review the staged file list before committing. It should include `PiMonitorMac.xcodeproj`, `PiMonitor/`, `server/`, `docs/`, and `README.md` containing both languages. It must not include `.env`, tokens, `runtime/containers.json`, `DerivedData`, an iPhone project, or Xcode user-state files.
+Review the staged file list before committing. It should include `PiMonitorMac.xcodeproj`, `PiMonitor/`, `server/`, `docs/`, and `README.md` containing both languages. It must not include `.env`, tokens, `runtime/containers.json`, `DerivedData`, unrelated Xcode projects, or Xcode user-state files.
 
 Create and push the initial commit:
 

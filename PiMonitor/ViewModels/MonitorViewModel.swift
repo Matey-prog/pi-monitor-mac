@@ -8,6 +8,7 @@ final class MonitorViewModel: ObservableObject {
     @Published private(set) var containers: [ContainerEntry] = []
     @Published private(set) var containersUnavailable: [String] = []
     @Published private(set) var services: ServiceAvailability?
+    @Published private(set) var serverInfo: ServerInfo?
     @Published private(set) var isLoading = false
     @Published private(set) var isOnline = false
     @Published private(set) var lastUpdated: Date?
@@ -23,6 +24,14 @@ final class MonitorViewModel: ObservableObject {
     private var servicesErrorKey: String?
     private var historyErrorKey: String?
     private var consecutiveRefreshFailures = 0
+    private var infoAddress: String?
+    private var infoLastAttempt: Date?
+    private var infoRequestInProgress = false
+
+    var deviceTitle: String {
+        let value = serverInfo?.model?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return value.isEmpty ? "Raspberry Pi" : value
+    }
 
     init(settings: SettingsStore) {
         self.settings = settings
@@ -51,6 +60,7 @@ final class MonitorViewModel: ObservableObject {
     }
 
     func refresh(showProgress: Bool = false) async {
+        refreshServerInfoIfNeeded()
         let shouldShowProgress = showProgress || metrics == nil
         if shouldShowProgress { isLoading = true }
         defer { if shouldShowProgress { isLoading = false } }
@@ -69,6 +79,37 @@ final class MonitorViewModel: ObservableObject {
             systemAPIError = error as? APIError
             systemErrorKey = systemAPIError == nil ? "Не вдалося отримати дані від сервера." : nil
             relocalizeErrors()
+        }
+    }
+
+    private func refreshServerInfoIfNeeded() {
+        let address = settings.apiAddress.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !address.isEmpty else {
+            infoAddress = nil
+            serverInfo = nil
+            return
+        }
+        if address != infoAddress {
+            infoAddress = address
+            serverInfo = nil
+            infoLastAttempt = nil
+        }
+        let hasModel = !(serverInfo?.model?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+        guard !hasModel, !infoRequestInProgress,
+              infoLastAttempt.map({ Date().timeIntervalSince($0) >= 30 }) ?? true else { return }
+
+        infoRequestInProgress = true
+        infoLastAttempt = Date()
+        Task { [weak self] in
+            guard let self else { return }
+            defer { self.infoRequestInProgress = false }
+            do {
+                let result = try await self.settings.client.info()
+                guard self.settings.apiAddress.trimmingCharacters(in: .whitespacesAndNewlines) == address else { return }
+                self.serverInfo = result
+            } catch {
+                // Model information is supplementary; keep the metrics screen usable if this endpoint fails.
+            }
         }
     }
 
