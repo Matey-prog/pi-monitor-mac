@@ -30,6 +30,7 @@ struct SystemMetrics: Codable, Identifiable {
     let capturedAt: String
     let cpuUsagePercent: Double?
     let cpuTemperatureCelsius: Double?
+    let fanRPM: Int?
     let memory: MetricAmount
     let swap: MetricAmount
     let disk: MetricAmount
@@ -39,7 +40,7 @@ struct SystemMetrics: Codable, Identifiable {
     let unavailable: [String]
     enum CodingKeys: String, CodingKey {
         case capturedAt = "captured_at", cpuUsagePercent = "cpu_usage_percent"
-        case cpuTemperatureCelsius = "cpu_temperature_celsius", memory, swap, disk
+        case cpuTemperatureCelsius = "cpu_temperature_celsius", fanRPM = "fan_rpm", memory, swap, disk
         case uptimeSeconds = "uptime_seconds", loadAverage = "load_average", network, unavailable
     }
 }

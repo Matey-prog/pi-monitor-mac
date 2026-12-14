@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var settings: SettingsStore
+    @EnvironmentObject private var updater: AppUpdater
     @State private var apiAddressInput = ""
     @State private var tokenInput = ""
     @State private var isTesting = false
@@ -63,6 +64,13 @@ struct SettingsView: View {
                     }
                     Text("Цей інтервал застосовується на вкладці «Огляд». На інших вкладках автооновлення призупиняється, щоб прокручування залишалося плавним. Історію графіків сервер збирає окремо.")
                         .font(.footnote).foregroundStyle(.secondary)
+                    Toggle("Автоматично перевіряти й встановлювати оновлення", isOn: $settings.automaticUpdatesEnabled)
+                        .onChange(of: settings.automaticUpdatesEnabled) { _, enabled in
+                            updater.setAutomaticUpdatesEnabled(enabled)
+                        }
+                    Text("Оновлення надходять із підписаних випусків GitHub. Автоматичне завантаження та встановлення вимкнені, доки ви не ввімкнете цей перемикач.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    Button("Перевірити оновлення зараз") { updater.checkForUpdates() }
                 }
                 Section("Одиниці вимірювання") {
                     Picker("Одиниця температури", selection: $settings.useCelsius) {
@@ -92,6 +100,7 @@ struct SettingsView: View {
             .onAppear {
                 apiAddressInput = settings.apiAddress
                 tokenInput = ""
+                updater.setAutomaticUpdatesEnabled(settings.automaticUpdatesEnabled)
             }
         }
     }

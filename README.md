@@ -6,17 +6,18 @@
 
 **Монітор Raspberry Pi для macOS.** Pi Monitor показує системні показники та стани вибраних Docker-контейнерів, будує графіки з історії на Raspberry Pi й відкриває Cockpit у вбудованому вікні. Модель Pi визначається автоматично, а назва пристрою з’являється в заголовку вікна. Серверна частина підходить для моделей Raspberry Pi, на яких працюють сумісна 64-бітна Linux ОС і Docker.
 
-[English](#english) · [Встановлення](docs/INSTALL.md) · [GitHub: створення репозиторію](docs/GITHUB.md) · [API](docs/API.md) · [Безпека](docs/SECURITY.md) · [Усунення проблем](docs/TROUBLESHOOTING.md)
+[English](#english) · [Встановлення](docs/INSTALL.md) · [Автооновлення](docs/UPDATES.md) · [GitHub: створення репозиторію](docs/GITHUB.md) · [API](docs/API.md) · [Безпека](docs/SECURITY.md) · [Усунення проблем](docs/TROUBLESHOOTING.md)
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white) ![Swift](https://img.shields.io/badge/Swift-5-orange?logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-blue) ![Сервер](https://img.shields.io/badge/server-FastAPI-009688?logo=fastapi&logoColor=white)
 
 ### Що вміє
 
-- Показує завантаження CPU, температуру, RAM, swap, диск, час роботи, load average та швидкість мережі.
+- Показує завантаження CPU, температуру, оберти вентилятора в RPM (якщо плата має тахометр), RAM, swap, диск, час роботи, load average та швидкість мережі.
 - Будує графіки CPU, пам’яті, температури й мережі за 1, 6 або 24 години. Історію зберігає сервер у SQLite.
 - Показує стани AdGuard Home і Home Assistant у Docker. Cockpit визначається як системна служба й відкривається окремою вебконсоллю.
 - Перевіряє доступність SSH і Docker.
 - Має український та англійський інтерфейси, автоматичний вибір мови, темну й світлу тему.
+- Має необов’язкові автоматичні оновлення з підписаних GitHub Releases. Перевірка, завантаження й установлення вимкнені, доки користувач не ввімкне їх у налаштуваннях.
 - Працює на macOS 14 або новішій.
 
 ### Як влаштовано
@@ -52,11 +53,12 @@ API-контейнер не має доступу до Docker socket і не з�
 
 ### Перевірки
 
-Стан перевірки коду: **13 грудня 2026 року**.
+Стан перевірки коду: **14 грудня 2026 року**.
 
-- macOS Release target зібраний для Apple Silicon через `xcodebuild`.
-- FastAPI API перевірено локально на ізольованих тестових даних: успішна та відхилена авторизація, JSON системних показників, межі параметра історії, контейнери, служби й інформація про сервер.
-- Реальний Raspberry Pi, його tailnet і фізичний Mac іншого користувача тут не перевірялися. Перед використанням перевірте з’єднання у своєму tailnet.
+- macOS Release target успішно зібраний `xcodebuild` для arm64 та x86_64; у збірці є Sparkle 2.11.0.
+- Перевірка API на ізольованих даних, зазначена нижче, стосується попередньої версії сервера: авторизація, формат відповідей, межі історії, контейнери, служби й інформація про сервер.
+- RPM береться з Linux hwmon тахометричного датчика. Його доступність і показник на фізичному Raspberry Pi цією збіркою не перевірялися; якщо сенсор відсутній, API повертає `null`.
+- Автоматичне оновлення стане доступним після публікації GitHub Release із підписаними `appcast.xml` та DMG. Реальне оновлення з GitHub тут не виконувалося.
 
 ### Налаштування, які треба змінити
 
@@ -84,17 +86,18 @@ DMG, створений зі збірки цього проєкту, нараз�
 
 **A Raspberry Pi monitor for macOS.** Pi Monitor displays system metrics and selected Docker container states, charts history stored on the Raspberry Pi, and opens Cockpit in an embedded window. It detects the Pi model automatically and shows it in the window title. The backend supports Raspberry Pi models that can run a compatible 64-bit Linux OS and Docker.
 
-[Українська](#українська) · [Installation](docs/INSTALL.md) · [GitHub setup](docs/GITHUB.md) · [API documentation](docs/API.md) · [Security](docs/SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+[Українська](#українська) · [Installation](docs/INSTALL.md) · [Automatic updates](docs/UPDATES.md) · [GitHub setup](docs/GITHUB.md) · [API documentation](docs/API.md) · [Security](docs/SECURITY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111111?logo=apple&logoColor=white) ![Swift](https://img.shields.io/badge/Swift-5-orange?logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-blue) ![Server](https://img.shields.io/badge/server-FastAPI-009688?logo=fastapi&logoColor=white)
 
 ### Features
 
-- Displays CPU usage, temperature, RAM, swap, disk, uptime, load average, and network throughput.
+- Displays CPU usage, temperature, fan speed in RPM (when the board exposes a tachometer), RAM, swap, disk, uptime, load average, and network throughput.
 - Charts CPU, memory, temperature, and network history for 1, 6, or 24 hours. The API stores history in SQLite on the Raspberry Pi.
 - Shows AdGuard Home and Home Assistant Docker states. Cockpit is detected as a system service and opens in an embedded web console.
 - Checks SSH and Docker availability.
 - Includes Ukrainian and English interfaces, automatic language selection, and light/dark appearance support.
+- Optional automatic updates from signed GitHub Releases. Checking, downloading, and installation remain off until enabled in Settings.
 - Requires macOS 14 or later.
 
 ### Project layout
@@ -130,11 +133,12 @@ Exact steps for publishing this directory as a separate GitHub repository are in
 
 ### Verification
 
-Code verification status: **December 13, 2026**.
+Code verification status: **December 14, 2026**.
 
-- The macOS Release target was built for Apple Silicon with `xcodebuild`.
-- The FastAPI endpoints were exercised locally with isolated test data: accepted and rejected authentication, system metrics JSON, history parameter bounds, containers, services, and server info.
-- The physical Raspberry Pi, its tailnet, and another user's Mac were not available for live verification. Test connectivity in your own tailnet before relying on the monitor.
+- The macOS Release target built successfully with `xcodebuild` for arm64 and x86_64 and includes Sparkle 2.11.0.
+- The isolated API checks listed below were performed on an earlier server version: authentication, response formats, history bounds, containers, services, and server information.
+- Fan RPM comes from a Linux hwmon tachometer sensor. Its availability and actual reading were not verified on physical Raspberry Pi hardware; the API returns `null` when the sensor is absent.
+- Automatic updates require publishing a GitHub Release with signed `appcast.xml` and DMG assets. A live update from GitHub was not performed.
 
 ### Values to configure
 

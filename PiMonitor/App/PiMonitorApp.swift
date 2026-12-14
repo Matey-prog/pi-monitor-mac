@@ -7,13 +7,16 @@ import AppKit
 struct PiMonitorApp: App {
     @StateObject private var settings: SettingsStore
     @StateObject private var model: MonitorViewModel
+    @StateObject private var updater: AppUpdater
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab = 0
 
     init() {
         let store = SettingsStore()
+        let updaterController = AppUpdater(automaticUpdatesEnabled: store.automaticUpdatesEnabled)
         _settings = StateObject(wrappedValue: store)
         _model = StateObject(wrappedValue: MonitorViewModel(settings: store))
+        _updater = StateObject(wrappedValue: updaterController)
     }
 
     var body: some Scene {
@@ -51,6 +54,7 @@ struct PiMonitorApp: App {
                 }
             }
             .environmentObject(settings)
+            .environmentObject(updater)
             .environment(\.locale, settings.locale)
         }
 #if os(macOS)

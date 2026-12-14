@@ -11,6 +11,10 @@
 "Немає даних" = "No data available";
 "Завантаження процесора" = "CPU usage";
 "Температура процесора" = "CPU temperature";
+"Швидкість вентилятора" = "Fan speed";
+"%d об/хв" = "%d RPM";
+"Тахометричний датчик недоступний" = "Tachometer sensor unavailable";
+"Поточна швидкість обертання" = "Current rotation speed";
 "Використання пам’яті" = "Memory usage";
 "Використання swap" = "Swap usage";
 "Використання SSD" = "SSD usage";
@@ -91,6 +95,9 @@
 "1 хвилина" = "1 minute";
 "5 хвилин" = "5 minutes";
 "Цей інтервал застосовується на вкладці «Огляд». На інших вкладках автооновлення призупиняється, щоб прокручування залишалося плавним. Історію графіків сервер збирає окремо." = "This interval applies to the Overview tab. Auto-refresh pauses on other tabs to keep scrolling smooth. The server collects chart history separately.";
+"Автоматично перевіряти й встановлювати оновлення" = "Automatically check for and install updates";
+"Оновлення надходять із підписаних випусків GitHub. Автоматичне завантаження та встановлення вимкнені, доки ви не ввімкнете цей перемикач." = "Updates come from signed GitHub releases. Automatic download and installation stay off until you enable this switch.";
+"Перевірити оновлення зараз" = "Check for Updates Now";
 "Одиниці вимірювання" = "Measurement units";
 "Одиниця температури" = "Temperature unit";
 "Градуси Цельсія" = "Degrees Celsius";
@@ -119,6 +126,7 @@
 "Не вдалося завантажити історію." = "Could not load history.";
 "Не вдалося завантажити служби." = "Could not load services.";
 "Системний знімок хоста відсутній або застарів" = "The host system snapshot is missing or stale";
+"Оберти вентилятора недоступні: тахометричний датчик не знайдено" = "Fan RPM is unavailable: no tachometer sensor was found";
 "Завантаження процесора недоступне" = "CPU usage is unavailable";
 "Температура процесора недоступна: датчик не знайдено" = "CPU temperature is unavailable: sensor not found";
 "Дані оперативної пам’яті недоступні" = "Memory data is unavailable";

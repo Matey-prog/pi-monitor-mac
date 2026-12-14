@@ -27,6 +27,7 @@ Authorization: Bearer <API_TOKEN>
   "captured_at":"2026-12-11T12:00:00+00:00",
   "cpu_usage_percent":12.5,
   "cpu_temperature_celsius":48.2,
+  "fan_rpm":2800,
   "memory":{"total_bytes":4294967296,"used_bytes":1200000000,"percent":27.9},
   "swap":{"total_bytes":1073741824,"used_bytes":0,"percent":0.0},
   "disk":{"total_bytes":1000204886016,"used_bytes":350000000000,"percent":35.0},
@@ -38,6 +39,8 @@ Authorization: Bearer <API_TOKEN>
 ```
 
 `memory`, `swap`, `disk` мають `total_bytes`, `used_bytes`, `percent`; дані диска та ОС знімає системний snapshot helper на host; `load_average` — середні значення за 1, 5 і 15 хвилин; `network` — накопичувальні байти отримання/надсилання й швидкість байтів за секунду відносно попереднього виміру. Швидкість мережі читається з host `/proc/1/net/dev` і може бути `null` у першому вимірюванні. Диск і температура надходять із санітизованого системного знімка; якщо він старший за 60 секунд або джерело недоступне, значення дорівнює `null` і причина додається до `unavailable`. Температуру helper читає з Linux thermal sysfs.
+
+`fan_rpm` — швидкість обертання першого доступного вентилятора з `/sys/class/hwmon/hwmon*/fan*_input`, в обертах за хвилину. Значення `null` та пояснення в `unavailable` повертаються, якщо ядро або пристрій не надає тахометричних даних. Підтримка залежить від плати, драйвера ядра й вентилятора.
 
 ## `GET /api/v1/history?hours=1`
 

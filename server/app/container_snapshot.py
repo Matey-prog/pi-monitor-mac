@@ -47,6 +47,18 @@ def host_details() -> dict:
         temperature = round(raw_temperature / 1000.0 if raw_temperature > 1000 else raw_temperature, 1)
     except (OSError, ValueError):
         pass
+    fan_rpm = None
+    try:
+        for sensor_path in sorted(Path("/sys/class/hwmon").glob("hwmon*/fan*_input")):
+            try:
+                rpm = int(sensor_path.read_text(encoding="ascii").strip())
+            except (OSError, ValueError):
+                continue
+            if 0 <= rpm <= 100_000:
+                fan_rpm = rpm
+                break
+    except OSError:
+        pass
     operating_system = None
     try:
         for line in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
@@ -71,7 +83,7 @@ def host_details() -> dict:
         except OSError:
             continue
     return {"hostname": hostname, "model": model, "operating_system": operating_system, "disk": disk,
-            "cpu_temperature_celsius": temperature}
+            "cpu_temperature_celsius": temperature, "fan_rpm": fan_rpm}
 
 
 def main() -> int:

@@ -143,3 +143,5 @@ git push
 ```
 
 Updating GitHub does not deploy the backend to the Raspberry Pi. Update the API separately using the [installation guide](INSTALL.md).
+
+For app releases, upload the versioned DMG and the Sparkle-signed `appcast.xml` as GitHub Release assets. The release feed, EdDSA signing key, automatic-update toggle, and one-time manual upgrade from the pre-Sparkle version are covered in [the update guide](UPDATES.md).

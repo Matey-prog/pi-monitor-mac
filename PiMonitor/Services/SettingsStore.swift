@@ -10,6 +10,9 @@ final class SettingsStore: ObservableObject {
     @Published var appLanguage: AppLanguage {
         didSet { UserDefaults.standard.set(appLanguage.rawValue, forKey: "appLanguage") }
     }
+    @Published var automaticUpdatesEnabled: Bool {
+        didSet { UserDefaults.standard.set(automaticUpdatesEnabled, forKey: "automaticUpdatesEnabled") }
+    }
     @Published private(set) var token: String
 
     init() {
@@ -19,6 +22,7 @@ final class SettingsStore: ObservableObject {
         refreshSeconds = savedRefreshInterval ?? 1
         useCelsius = UserDefaults.standard.object(forKey: "useCelsius") as? Bool ?? true
         appLanguage = AppLanguage(rawValue: UserDefaults.standard.string(forKey: "appLanguage") ?? "automatic") ?? .automatic
+        automaticUpdatesEnabled = UserDefaults.standard.bool(forKey: "automaticUpdatesEnabled")
         token = KeychainStore.read() ?? ""
     }
 

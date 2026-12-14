@@ -116,6 +116,9 @@ def read_metrics(previous_net: NetworkCounters | None = None,
     temperature = host_snapshot.get("cpu_temperature_celsius")
     if temperature is None:
         unavailable.append("Температура процесора недоступна: датчик не знайдено")
+    fan_rpm = host_snapshot.get("fan_rpm")
+    if fan_rpm is None:
+        unavailable.append("Оберти вентилятора недоступні: тахометричний датчик не знайдено")
     try:
         vm = psutil.virtual_memory()
         memory = {"total_bytes": vm.total, "used_bytes": vm.used, "percent": vm.percent}
@@ -161,7 +164,8 @@ def read_metrics(previous_net: NetworkCounters | None = None,
         unavailable.append("Дані диска недоступні у системному знімку")
     return ({
         "captured_at": utc_now().isoformat(), "cpu_usage_percent": cpu,
-        "cpu_temperature_celsius": temperature, "memory": memory, "swap": swap, "disk": disk,
+        "cpu_temperature_celsius": temperature, "fan_rpm": fan_rpm,
+        "memory": memory, "swap": swap, "disk": disk,
         "uptime_seconds": uptime,
         "load_average": {"1_minute": loads[0], "5_minutes": loads[1], "15_minutes": loads[2]} if loads else None,
         "network": {

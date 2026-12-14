@@ -320,6 +320,8 @@ sudo systemctl start pi-monitor-snapshot.service
 
 На Mac виконайте `git pull`, відкрийте Xcode-проєкт і зберіть нову версію. Дані історії знаходяться в Docker volume; не видаляйте його під час звичайного оновлення.
 
+Щоб застосунок отримував подальші версії з GitHub, встановіть першу збірку з підтримкою Sparkle вручну та ввімкніть **Налаштування → Оновлення → Автоматично перевіряти й встановлювати оновлення**. Старі збірки без Sparkle цей перемикач не мають. Розробникам: для підготовки підписаного GitHub-релізу використовуйте [інструкцію автооновлень](UPDATES.md).
+
 ### Видаліть API з Pi
 
 Якщо ви вирішили прибрати Pi Monitor, зупиніть лише його unit і Compose service. Це не видаляє сусідні Docker-контейнери:
@@ -654,6 +656,8 @@ sudo systemctl start pi-monitor-snapshot.service
 ```
 
 On the Mac, run `git pull`, open the Xcode project, and build the new version. Historical data is kept in the Docker volume; do not delete it during a normal update.
+
+To receive later versions from GitHub, manually install the first Sparkle-enabled build and enable **Settings → Updates → Automatically check for and install updates**. Older builds without Sparkle do not have this switch. Developers: use the [automatic update guide](UPDATES.md) to prepare a signed GitHub release.
 
 ### Remove the API from the Pi
 
